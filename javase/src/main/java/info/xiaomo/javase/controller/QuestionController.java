@@ -63,7 +63,7 @@ public class QuestionController {
      * @return result
      */
     @ApiOperation(value = "添加", notes = "添加", httpMethod = "POST")
-    @RequestMapping(value = "findById/{id}", method = RequestMethod.POST)
+    @RequestMapping(value = "add", method = RequestMethod.POST)
     public Result addQuestion(@RequestBody QuestionModel questionModel) {
         boolean add = service.add(questionModel);
         return new Result<>(add);

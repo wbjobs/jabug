@@ -45,7 +45,7 @@ public class UserModel extends BaseModel implements Serializable {
     private String salt;
 
     @Column(name = "Gender")
-    private int gender = 0;
+    private Integer gender = 0;
 
     @Column(name = "Phone")
     private Long phone = 0L;

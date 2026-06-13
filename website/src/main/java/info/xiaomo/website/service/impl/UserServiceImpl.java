@@ -67,7 +67,7 @@ public class UserServiceImpl implements UserService {
         if (model.getEmail() != null) {
             userUpdate.setEmail(model.getEmail());
         }
-        if (model.getGender() != 0) {
+        if (model.getGender() != null) {
             userUpdate.setGender(model.getGender());
         }
         if (model.getImgUrl() != null) {

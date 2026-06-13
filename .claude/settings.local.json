@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -o -q -pl multipleSource -am compile)",
+      "Bash(mvn -q -pl multipleSource -am compile)"
+    ]
+  }
+}

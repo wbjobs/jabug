@@ -64,17 +64,17 @@ public class TechnologyServiceImpl implements TechnologyService {
             return null;
         }
         TechnologyModel result = optional.get();
-        if ("".equals(model.getUrl()) && model.getUrl() != null) {
+        if (model.getUrl() != null && !"".equals(model.getUrl())) {
             result.setUrl(model.getUrl());
         }
-        if ("".equals(model.getName()) && model.getName() != null) {
+        if (model.getName() != null && !"".equals(model.getName())) {
             result.setName(model.getName());
         }
 
-        if ("".equals(model.getSummary()) && model.getSummary() != null) {
+        if (model.getSummary() != null && !"".equals(model.getSummary())) {
             result.setSummary(model.getSummary());
         }
-        if ("".equals(model.getImgUrl()) && model.getImgUrl() != null) {
+        if (model.getImgUrl() != null && !"".equals(model.getImgUrl())) {
             result.setImgUrl(model.getImgUrl());
         }
         result.setUpdateTime(new Date());

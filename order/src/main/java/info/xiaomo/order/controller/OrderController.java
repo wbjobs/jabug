@@ -1,6 +1,9 @@
 package info.xiaomo.order.controller;
 
 import info.xiaomo.core.base.Result;
+import info.xiaomo.core.constant.CodeConst;
+import info.xiaomo.core.exception.UserNotFoundException;
+import info.xiaomo.order.model.OrderModel;
 import info.xiaomo.order.service.OrderService;
 import io.swagger.annotations.*;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,8 +39,13 @@ public class OrderController {
             @ApiResponse(code = 404, message = "Not Found"),
             @ApiResponse(code = 400, message = "No Name Provided"),
     })
-    public Result forbid(@PathVariable("id") Long id) {
-        return new Result<>(null);
+    public Result forbid(@PathVariable("id") Long id) throws UserNotFoundException {
+        OrderModel model = service.findById(id);
+        if (model == null) {
+            return new Result<>(CodeConst.NULL_DATA.getResultCode(), CodeConst.NULL_DATA.getMessage());
+        }
+        model = service.forbid(id);
+        return new Result<>(model);
     }
 }
 

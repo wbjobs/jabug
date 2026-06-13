@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -v)",
+      "Bash(mvn -pl order -am test -Dsources.version=8 -Dtest=OrderControllerTest -DfailIfNoTests=false)"
+    ]
+  }
+}

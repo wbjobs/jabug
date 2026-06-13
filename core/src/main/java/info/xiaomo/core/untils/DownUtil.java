@@ -50,10 +50,27 @@ public class DownUtil {
     public static void download(String urlString, String filePath) throws Exception {
         File file = new File(urlString);
         String filename = file.getName();
+
+        File output = new File(filePath);
+        if (!output.exists()) {
+            boolean res = output.mkdirs();
+            if (res) {
+                log.debug("{} 目录创建成功", filePath);
+            }
+        }
+
+        File targetFile = new File(output, filename);
+        if (targetFile.exists() && targetFile.length() > 0) {
+            log.debug("文件已存在，跳过下载: {}", targetFile.getAbsolutePath());
+            return;
+        }
+
         // 构造URL
         URL url = new URL(urlString);
         // 打开连接
         URLConnection con = url.openConnection();
+        con.setConnectTimeout(10_000);
+        con.setReadTimeout(30_000);
         // 输入流
         InputStream is = con.getInputStream();
         // 1K的数据缓冲
@@ -61,16 +78,7 @@ public class DownUtil {
         // 读取到的数据长度
         int len;
         // 输出的文件流
-
-        File output = new File(filePath);
-        if (!output.exists()) {
-            boolean res = output.mkdir();
-            if (res) {
-                log.debug("{} 目录创建成功", filePath);
-            }
-        }
-
-        OutputStream os = new FileOutputStream(filePath + filename);
+        OutputStream os = new FileOutputStream(targetFile);
         // 开始读取
         while ((len = is.read(bs)) != -1) {
             os.write(bs, 0, len);

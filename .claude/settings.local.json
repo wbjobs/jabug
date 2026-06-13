@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(mvn -v)",
+      "Bash(mvn -B -pl website -am -DskipTests compile)",
+      "Bash(set -o pipefail)",
+      "Bash(mvn -B -DskipTests -f core/pom.xml install)",
+      "Bash(mvn -B -DskipTests -f website/pom.xml compile)",
+      "Bash(javac /c/Users/61910/AppData/Local/Temp/VerifyWorksUpdate.java -d /c/Users/61910/AppData/Local/Temp)",
+      "Bash(java -cp /c/Users/61910/AppData/Local/Temp VerifyWorksUpdate)",
+      "Bash(rm -f /c/Users/61910/AppData/Local/Temp/VerifyWorksUpdate.java /c/Users/61910/AppData/Local/Temp/VerifyWorksUpdate*.class)"
+    ]
+  }
+}

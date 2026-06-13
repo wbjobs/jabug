@@ -167,7 +167,6 @@ public class UserController extends BaseController {
         if (userModel == null) {
             return new Result<>(CodeConst.USER_NOT_FOUND.getResultCode(), CodeConst.USER_NOT_FOUND.getMessage());
         }
-        userModel = new UserModel();
         userModel.setEmail(user.getEmail());
         userModel.setNickName(user.getNickName());
         userModel.setPhone(user.getPhone());

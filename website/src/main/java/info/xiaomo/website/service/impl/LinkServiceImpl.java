@@ -77,7 +77,7 @@ public class LinkServiceImpl implements LinkService {
         if (model.getUrl() != null) {
             linkModel.setUrl(model.getUrl());
         }
-        model.setUpdateTime(new Date());
+        linkModel.setUpdateTime(new Date());
         return dao.save(linkModel);
     }
 
